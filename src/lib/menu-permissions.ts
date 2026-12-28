@@ -1,3 +1,5 @@
+import { AGILE_COURSE_TITLE, AGILE_LESSONS } from "@/data/gerenciamento-agil";
+
 // Catálogo de menus/submenus usado pela Gestão de Usuários e pelo controle de acesso.
 // Cada menu tem a chave "menu:<id>"; cada submenu, a chave "sub:<path>".
 
@@ -98,6 +100,7 @@ export const MENU_PERMISSIONS: MenuPermissionGroup[] = [
     ["Aula 1 - Ágeis, Scrum & Kanban (ENADE)", "/gestao-projetos/aula-1"],
     ["Aula 2 - Metodologias Ágeis e ENADE", "/gestao-projetos/aula-2"],
   ]),
+  g("gerenciamento-agil", AGILE_COURSE_TITLE, AGILE_LESSONS.map((lesson): [string, string] => [lesson.menuTitle, lesson.path])),
   g("enade", "ENADE", [
     ["Visão Geral e Eixos ENADE 2026", "/enade"],
     ["Aula 1 - UML e Casos de Uso", "/enade/uml-casos-de-uso"],
@@ -159,5 +162,6 @@ export const DISCIPLINAS = [
   "Projetos de Interface",
   "Engenharia de Software EAD",
   "Gestão de Projetos",
+  AGILE_COURSE_TITLE,
   "Outra",
 ];

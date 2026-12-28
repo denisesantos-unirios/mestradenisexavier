@@ -67,6 +67,12 @@ import ESEADAula11 from "./pages/engenharia-software-ead/Aula11";
 // Gestão de Projetos
 import GPAula1 from "./pages/gestao-projetos/Aula1";
 import GPAula2 from "./pages/gestao-projetos/Aula2";
+// Gerenciamento Ágil de Projetos
+import AgilMundoVuca from "./pages/gerenciamento-agil/MundoVuca";
+import AgilSerAgil from "./pages/gerenciamento-agil/SerAgil";
+import AgilMindset from "./pages/gerenciamento-agil/MindsetAgil";
+import AgilEvolucao from "./pages/gerenciamento-agil/EvolucaoAgil";
+import AgilBusiness from "./pages/gerenciamento-agil/BusinessAgility";
 // Protocolos
 import FrameworkDECIDE from "./pages/protocolos/FrameworkDECIDE";
 import ProtocolosEquipes from "./pages/protocolos/Equipes";
@@ -201,6 +207,12 @@ const App = () => (
           {/* Gestão de Projetos */}
           <Route path="/gestao-projetos/aula-1" element={<GPAula1 />} />
           <Route path="/gestao-projetos/aula-2" element={<GPAula2 />} />
+          {/* Gerenciamento Ágil de Projetos */}
+          <Route path="/gerenciamento-agil/introducao/mundo-vuca" element={<AgilMundoVuca />} />
+          <Route path="/gerenciamento-agil/introducao/ser-agil" element={<AgilSerAgil />} />
+          <Route path="/gerenciamento-agil/introducao/mindset-agil" element={<AgilMindset />} />
+          <Route path="/gerenciamento-agil/introducao/evolucao-agil" element={<AgilEvolucao />} />
+          <Route path="/gerenciamento-agil/introducao/business-agility-fluxo-valor" element={<AgilBusiness />} />
           {/* Modelagem */}
           <Route path="/modelagem" element={<ModelagemIndex />} />
           <Route path="/modelagem/:slug" element={<ModelagemCaseStudy />} />

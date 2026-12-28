@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { GraduationCap, Menu, X, ChevronDown, Home, Code2, Layers, Monitor, FlaskConical, ClipboardList, Wifi, FolderKanban, Cloud, Wrench, BookOpen, Rocket, Award } from "lucide-react";
+import { GraduationCap, Menu, X, ChevronDown, Home, Code2, Layers, Monitor, FlaskConical, ClipboardList, Wifi, FolderKanban, Cloud, Wrench, BookOpen, Rocket, Award, Network } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { AGILE_LESSONS } from "@/data/gerenciamento-agil";
 
 const menuItems = [
   {
@@ -103,6 +104,12 @@ const menuItems = [
       { title: "Aula 1 - Ágeis, Scrum & Kanban (ENADE)", path: "/gestao-projetos/aula-1" },
       { title: "Aula 2 - Metodologias Ágeis e ENADE", path: "/gestao-projetos/aula-2" },
     ]
+  },
+  {
+    id: "gerenciamento-agil",
+    title: "Gerenciamento Ágil",
+    icon: Network,
+    submenu: AGILE_LESSONS.map((lesson) => ({ title: lesson.menuTitle, path: lesson.path }))
   },
   {
     id: "enade",

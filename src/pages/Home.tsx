@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
-import { GraduationCap, Code2, Layers, Monitor, ChevronRight, BookOpen, Award, Briefcase, Heart, ExternalLink, FolderKanban, Database } from "lucide-react";
+import { GraduationCap, Code2, Layers, Monitor, ChevronRight, BookOpen, Award, Briefcase, Heart, ExternalLink, FolderKanban, Database, Network } from "lucide-react";
 import { Link } from "react-router-dom";
 import MainNavigation from "@/components/MainNavigation";
 import professoraImg from "@/assets/professora-denise.jpg";
+import { AGILE_LESSONS } from "@/data/gerenciamento-agil";
 
 const courses = [
   {
@@ -105,6 +106,19 @@ const courses = [
       { id: "aula-1", title: "Aula 1", description: "Ágeis, Scrum & Kanban (ENADE)", path: "/gestao-projetos/aula-1" },
       { id: "aula-2", title: "Aula 2", description: "Metodologias Ágeis e questões ENADE", path: "/gestao-projetos/aula-2" },
     ]
+  },
+  {
+    id: "gerenciamento-agil",
+    title: "Gerenciamento Ágil de Projetos",
+    description: "Fundamentos da agilidade, mindset, Business Agility e fluxo de valor dentro e fora da TI",
+    icon: Network,
+    color: "from-blue-500 to-orange-500",
+    lessons: AGILE_LESSONS.map((lesson) => ({
+      id: lesson.slug,
+      title: `Introdução ${lesson.number}`,
+      description: lesson.description,
+      path: lesson.path,
+    }))
   }
 ];
 

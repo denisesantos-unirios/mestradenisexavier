@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Concluído
+- [x] Gerenciamento Ágil de Projetos: menu com cinco aulas de introdução baseadas no material Agile fora da TI
+- [x] Validar navegação, conteúdo, exercícios, QR Code e acesso ao PDF das cinco novas aulas no navegador
 - [x] Aulas 3 e 4 de ES EAD: Scrum atualizado conforme o material Framework Scrum (Unidade III)
 - [x] Aula 17 de ES II: modelagem conceitual Chen da locadora e abas para comparar com o diagrama de classes
 - [x] Aula 17 de ES II: modelagem conceitual Chen do Sistema Acadêmico e comparação com o diagrama de classes

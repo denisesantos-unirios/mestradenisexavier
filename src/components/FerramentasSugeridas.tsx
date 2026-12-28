@@ -44,6 +44,7 @@ const REGRAS: { re: RegExp; tools: Sugestao[] }[] = [
   { re: /engenharia-software-2\/aula-4$/, tools: [T.stakeholders, T.historias, T.casosUso, T.backlog, T.personas] },
   { re: /projetos-interface\/aula-(1[0-9]|20)$/, tools: [T.heuristica, T.acessibilidade, T.decide, T.jornada, T.prototipos] },
   { re: /projetos-interface\//, tools: [T.personas, T.jornada, T.wireframes, T.prototipos, T.heuristica, T.acessibilidade] },
+  { re: /gerenciamento-agil\//, tools: [T.backlog, T.kanban, T.sprint, T.jornada, T.simuladores] },
   { re: /gestao-projetos\//, tools: [T.backlog, T.sprint, T.kanban, T.burndown, T.simuladores] },
   { re: /engenharia-software-2\//, tools: [T.uml, T.casosUso, T.testes, T.bugs, T.versionamento] },
   { re: /engenharia-software-ead\//, tools: [T.historias, T.backlog, T.kanban, T.casosUso] },
@@ -51,7 +52,7 @@ const REGRAS: { re: RegExp; tools: Sugestao[] }[] = [
   { re: /^\/aula-?[1-6]$/, tools: [T.historias, T.backlog, T.casosUso, T.uml, T.simuladores] },
 ];
 
-const isAula = (p: string) => /aula-?\d+/i.test(p);
+const isAula = (p: string) => /aula-?\d+/i.test(p) || p.startsWith("/gerenciamento-agil/");
 
 const FerramentasSugeridas = () => {
   const { pathname } = useLocation();

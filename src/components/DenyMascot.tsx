@@ -52,6 +52,15 @@ const TIPS: Record<string, TipSet> = {
       "Comunicação consome 90% do tempo de um gestor. Estruture-a.",
     ],
   },
+  "gerenciamento-agil": {
+    titulo: "Dicas do Deny • Gerenciamento Ágil",
+    dicas: [
+      "VUCA e BANI são lentes de diagnóstico: observe o contexto antes de escolher a prática.",
+      "Agilidade não é pressa: entregue valor em pequenos ciclos e aprenda com o feedback.",
+      "Mindset aparece nos comportamentos diários, não apenas nos rituais e ferramentas.",
+      "No fluxo de valor, meça trabalho e espera: o lead time inclui os dois.",
+    ],
+  },
   "protocolos": {
     titulo: "Dicas do Deny • Protocolos",
     dicas: [
