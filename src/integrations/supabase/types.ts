@@ -16,7 +16,7 @@ export type Database = {
     Tables: {
       equipes: {
         Row: {
-          alunos: Json
+          alunos: NonNullable<Json>
           created_at: string
           created_by: string
           descricao: string | null
@@ -26,8 +26,9 @@ export type Database = {
           semestre: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          alunos?: Json
+          alunos?: NonNullable<Json>
           created_at?: string
           created_by: string
           descricao?: string | null
@@ -38,7 +39,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          alunos?: Json
+          alunos?: NonNullable<Json>
           created_at?: string
           created_by?: string
           descricao?: string | null
@@ -59,6 +60,7 @@ export type Database = {
           question_ids: string[]
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -82,39 +84,40 @@ export type Database = {
           created_at: string
           created_by: string
           data_aplicacao: string | null
-          fatores: Json
-          hipoteses: Json
+          fatores: NonNullable<Json>
+          hipoteses: NonNullable<Json>
           id: string
-          metricas: Json
+          metricas: NonNullable<Json>
           objetivo: string | null
-          personas: Json
+          personas: NonNullable<Json>
           projeto_id: string
-          questoes: Json
-          resultados: Json
-          satisfacao_respostas: Json
-          tarefas: Json
-          tcle: Json
-          tecnicas: Json
+          questoes: NonNullable<Json>
+          resultados: NonNullable<Json>
+          satisfacao_respostas: NonNullable<Json>
+          tarefas: NonNullable<Json>
+          tcle: NonNullable<Json>
+          tecnicas: NonNullable<Json>
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
           data_aplicacao?: string | null
-          fatores?: Json
-          hipoteses?: Json
+          fatores?: NonNullable<Json>
+          hipoteses?: NonNullable<Json>
           id?: string
-          metricas?: Json
+          metricas?: NonNullable<Json>
           objetivo?: string | null
-          personas?: Json
+          personas?: NonNullable<Json>
           projeto_id: string
-          questoes?: Json
-          resultados?: Json
-          satisfacao_respostas?: Json
-          tarefas?: Json
-          tcle?: Json
-          tecnicas?: Json
+          questoes?: NonNullable<Json>
+          resultados?: NonNullable<Json>
+          satisfacao_respostas?: NonNullable<Json>
+          tarefas?: NonNullable<Json>
+          tcle?: NonNullable<Json>
+          tecnicas?: NonNullable<Json>
           titulo: string
           updated_at?: string
         }
@@ -122,19 +125,19 @@ export type Database = {
           created_at?: string
           created_by?: string
           data_aplicacao?: string | null
-          fatores?: Json
-          hipoteses?: Json
+          fatores?: NonNullable<Json>
+          hipoteses?: NonNullable<Json>
           id?: string
-          metricas?: Json
+          metricas?: NonNullable<Json>
           objetivo?: string | null
-          personas?: Json
+          personas?: NonNullable<Json>
           projeto_id?: string
-          questoes?: Json
-          resultados?: Json
-          satisfacao_respostas?: Json
-          tarefas?: Json
-          tcle?: Json
-          tecnicas?: Json
+          questoes?: NonNullable<Json>
+          resultados?: NonNullable<Json>
+          satisfacao_respostas?: NonNullable<Json>
+          tarefas?: NonNullable<Json>
+          tcle?: NonNullable<Json>
+          tecnicas?: NonNullable<Json>
           titulo?: string
           updated_at?: string
         }
@@ -152,15 +155,16 @@ export type Database = {
         Row: {
           chave: string
           created_at: string
-          dados: Json
+          dados: NonNullable<Json>
           id: string
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           chave: string
           created_at?: string
-          dados?: Json
+          dados?: NonNullable<Json>
           id?: string
           updated_at?: string
           user_id?: string | null
@@ -168,7 +172,7 @@ export type Database = {
         Update: {
           chave?: string
           created_at?: string
-          dados?: Json
+          dados?: NonNullable<Json>
           id?: string
           updated_at?: string
           user_id?: string | null
@@ -183,6 +187,7 @@ export type Database = {
           participante: string | null
           sessao_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -217,6 +222,7 @@ export type Database = {
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativa?: boolean
           created_at?: string
@@ -249,6 +255,7 @@ export type Database = {
           pontos_max: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           config_id: string
           created_at?: string
@@ -294,6 +301,7 @@ export type Database = {
           semestre: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativa?: boolean
           created_at?: string
@@ -333,6 +341,7 @@ export type Database = {
           semestre: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -369,6 +378,7 @@ export type Database = {
           pontos: number
           projeto_id: string
         }
+        ComputedFields: never
         Insert: {
           avaliado_membro_id: string
           avaliador_membro_id: string
@@ -427,6 +437,7 @@ export type Database = {
           titulo: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -470,6 +481,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avaliado_por?: string | null
           created_at?: string
@@ -521,6 +533,7 @@ export type Database = {
           nome: string
           projeto_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -555,6 +568,7 @@ export type Database = {
           projeto_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           disciplina: string
@@ -591,6 +605,7 @@ export type Database = {
           updated_at: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -638,6 +653,7 @@ export type Database = {
           tema: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           config_id?: string | null
           created_at?: string
@@ -697,6 +713,7 @@ export type Database = {
           topic: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer_explanation?: string | null
           context_text?: string | null
@@ -745,6 +762,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
