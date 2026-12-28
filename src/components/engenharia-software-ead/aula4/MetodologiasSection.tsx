@@ -90,10 +90,10 @@ const MetodologiasSection = () => (
         <CardContent className="p-8">
           <div className="flex items-center gap-3 mb-4">
             <Repeat className="w-7 h-7 text-orange-400" />
-            <h3 className="text-2xl font-bold text-foreground">Metodologia Ágil — Scrum</h3>
+            <h3 className="text-2xl font-bold text-foreground">Framework Ágil — Scrum</h3>
           </div>
           <p className="text-muted-foreground mb-4">
-            <strong className="text-orange-400">Scrum</strong> é uma metodologia ágil para desenvolvimento e planejamento de projetos onde o trabalho é dividido em ciclos chamados <strong>Sprints</strong> (geralmente de 2 a 4 semanas). Cada Sprint é um <em>time box</em> dentro do qual rotinas específicas devem ser executadas.
+            <strong className="text-orange-400">Scrum</strong> é um framework empírico, iterativo e incremental para trabalho complexo. O projeto é organizado em ciclos de duração fixa chamados <strong>Sprints</strong> (um mês ou menos; frequentemente 2 semanas). Cada Sprint produz um incremento utilizável e cria oportunidades de inspeção e adaptação.
           </p>
           <div className="flex flex-wrap items-center gap-3 mt-4">
             <span className="px-4 py-2 rounded-full bg-orange-500/20 text-orange-400 font-bold">Product Backlog</span>

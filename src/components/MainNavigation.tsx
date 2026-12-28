@@ -85,7 +85,7 @@ const menuItems = [
       { title: "Aula 1 - Conceitos da engenharia de software", path: "/engenharia-software-ead/aula-1" },
       { title: "Aula 2 - Melhorias de processos de Software", path: "/engenharia-software-ead/aula-2" },
       { title: "Aula 3 - Ciclos de Desenvolvimento de Sistemas, Metodologia Ágil e Scrum", path: "/engenharia-software-ead/aula-3" },
-      { title: "Aula 4 - Métodos ágeis", path: "/engenharia-software-ead/aula-4" },
+      { title: "Aula 4 - Framework Scrum na Prática", path: "/engenharia-software-ead/aula-4" },
       { title: "Aula 5 - Projeto de banco de dados: modelos conceitual, lógico e físico", path: "/engenharia-software-ead/aula-11" },
       { title: "Aula 6 - Modelagem ágil", path: "/engenharia-software-ead/aula-9" },
       { title: "Aula 7 - Requisitos de software", path: "/engenharia-software-ead/aula-5" },

@@ -55,6 +55,7 @@ const Aula3 = () => (
     <footer className="py-12 border-t border-border">
       <div className="container mx-auto px-6 text-center">
         <p className="text-muted-foreground">Prof.ª Denise Xavier • Engenharia de Software EAD</p>
+        <p className="text-xs text-muted-foreground/70 mt-2">Scrum atualizado com base em FONSECA, Isabella. <em>Gerenciamento Web — Unidade III: Framework Scrum</em>, com terminologia alinhada ao Scrum Guide (2020).</p>
       </div>
     </footer>
     <PdfExportButton filename="ES-EAD_Aula-3_Ciclos-Agil-Scrum.pdf" />
