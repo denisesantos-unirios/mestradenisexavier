@@ -73,6 +73,18 @@ import AgilSerAgil from "./pages/gerenciamento-agil/SerAgil";
 import AgilMindset from "./pages/gerenciamento-agil/MindsetAgil";
 import AgilEvolucao from "./pages/gerenciamento-agil/EvolucaoAgil";
 import AgilBusiness from "./pages/gerenciamento-agil/BusinessAgility";
+import AgilU1Introducao from "./pages/gerenciamento-agil/Unidade1Introducao";
+import AgilU1Motivacao from "./pages/gerenciamento-agil/Unidade1Motivacao";
+import AgilU1Fundamentos from "./pages/gerenciamento-agil/Unidade1Fundamentos";
+import AgilU1SerAgil from "./pages/gerenciamento-agil/Unidade1SerAgil";
+import AgilU1DevOps from "./pages/gerenciamento-agil/Unidade1DevOps";
+import AgilU1Mindset from "./pages/gerenciamento-agil/Unidade1Mindset";
+import AgilU2Orientacoes from "./pages/gerenciamento-agil/Unidade2Orientacoes";
+import AgilU2Metodos from "./pages/gerenciamento-agil/Unidade2Metodos";
+import AgilU2Scrum from "./pages/gerenciamento-agil/Unidade2Scrum";
+import AgilU2XP from "./pages/gerenciamento-agil/Unidade2XP";
+import AgilU2Lean from "./pages/gerenciamento-agil/Unidade2Lean";
+import AgilU2Kanban from "./pages/gerenciamento-agil/Unidade2Kanban";
 // Protocolos
 import FrameworkDECIDE from "./pages/protocolos/FrameworkDECIDE";
 import ProtocolosEquipes from "./pages/protocolos/Equipes";
@@ -213,6 +225,18 @@ const App = () => (
           <Route path="/gerenciamento-agil/introducao/mindset-agil" element={<AgilMindset />} />
           <Route path="/gerenciamento-agil/introducao/evolucao-agil" element={<AgilEvolucao />} />
           <Route path="/gerenciamento-agil/introducao/business-agility-fluxo-valor" element={<AgilBusiness />} />
+          <Route path="/gerenciamento-agil/unidade-1/introducao" element={<AgilU1Introducao />} />
+          <Route path="/gerenciamento-agil/unidade-1/motivacao-mudanca" element={<AgilU1Motivacao />} />
+          <Route path="/gerenciamento-agil/unidade-1/fundamentos-metodos-ageis" element={<AgilU1Fundamentos />} />
+          <Route path="/gerenciamento-agil/unidade-1/ser-agil" element={<AgilU1SerAgil />} />
+          <Route path="/gerenciamento-agil/unidade-1/agile-devops" element={<AgilU1DevOps />} />
+          <Route path="/gerenciamento-agil/unidade-1/mindset-agil" element={<AgilU1Mindset />} />
+          <Route path="/gerenciamento-agil/unidade-2/orientacoes-estudo" element={<AgilU2Orientacoes />} />
+          <Route path="/gerenciamento-agil/unidade-2/metodos-frameworks-ageis" element={<AgilU2Metodos />} />
+          <Route path="/gerenciamento-agil/unidade-2/scrum" element={<AgilU2Scrum />} />
+          <Route path="/gerenciamento-agil/unidade-2/xp" element={<AgilU2XP />} />
+          <Route path="/gerenciamento-agil/unidade-2/lean" element={<AgilU2Lean />} />
+          <Route path="/gerenciamento-agil/unidade-2/kanban" element={<AgilU2Kanban />} />
           {/* Modelagem */}
           <Route path="/modelagem" element={<ModelagemIndex />} />
           <Route path="/modelagem/:slug" element={<ModelagemCaseStudy />} />

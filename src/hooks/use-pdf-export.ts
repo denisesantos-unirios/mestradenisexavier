@@ -167,8 +167,10 @@ export const usePdfExport = (options?: UsePdfExportOptions) => {
           orientation: "portrait" as const,
         },
         pagebreak: {
-          mode: ["avoid-all", "css", "legacy"],
-          avoid: ["h1", "h2", "h3", "h4", ".card", ".rounded-2xl", ".glass-card"],
+          // "avoid-all" combined with large cards can move the whole lesson out of
+          // the rendered pages; preserve headings and let long content flow.
+          mode: ["css", "legacy"],
+          avoid: ["h1", "h2", "h3", "h4"],
         },
       };
 

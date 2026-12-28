@@ -115,7 +115,7 @@ const courses = [
     color: "from-blue-500 to-orange-500",
     lessons: AGILE_LESSONS.map((lesson) => ({
       id: lesson.slug,
-      title: `Introdução ${lesson.number}`,
+      title: lesson.unit ? lesson.menuTitle : `Introdução ${lesson.number}`,
       description: lesson.description,
       path: lesson.path,
     }))

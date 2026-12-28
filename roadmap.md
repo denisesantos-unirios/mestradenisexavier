@@ -9,6 +9,11 @@
 - [x] Avaliação Heurística: lista de grupos (inserir/editar/excluir/abrir) + checklist das 10 heurísticas com pergunta-chave e observações
 - [x] Exportar checklist do grupo em PDF (resumo das observações, placar de conformidade, A4)
 
+## Em andamento
+- [ ] Gerenciamento Ágil: adicionar seis aulas da Unidade 1 conforme o material anexado
+- [ ] Gerenciamento Ágil: adicionar orientações e cinco aulas da Unidade 2 sobre métodos e frameworks
+- [ ] Validar os novos submenus, conteúdos e atividades no navegador
+
 ## Novo / em análise
 - [x] Jornada Ágil: mapa de estações + estação Cerimônias Ágeis
 - [ ] Jornada Ágil: estações User Stories, UML, Documentação (PDF), painel do professor

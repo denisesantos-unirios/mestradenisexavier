@@ -17,12 +17,19 @@ const AgileLessonLayout = ({ lesson, children }: AgileLessonLayoutProps) => {
   const previous = AGILE_LESSONS[lessonIndex - 1];
   const next = AGILE_LESSONS[lessonIndex + 1];
   const firstContentSection = lesson.sections[1]?.id ?? "pratica";
+  const unitName = lesson.unit === "unidade-1" ? "Unidade 1" : lesson.unit === "unidade-2" ? "Unidade 2" : "Introdução";
+  const lessonLabel = lesson.number > 0 ? `${unitName} ${lesson.number}` : `${unitName} • Orientações de Estudo`;
+  const materialReference = lesson.unit === "unidade-1"
+    ? "Unidade I — Introdução ao gerenciamento de projetos ágeis"
+    : lesson.unit === "unidade-2"
+      ? "Métodos e frameworks ágeis — síntese com referências do Scrum Guide, Manifesto Ágil, XP, Lean e Kanban"
+      : "Unidade VII — Agile fora da TI";
 
   return (
     <main className="min-h-screen relative" style={{ background: "var(--gradient-hero)" }}>
       <LessonNavigation
         sections={lesson.sections}
-        title={`Introdução ${lesson.number} - ${lesson.title}`}
+        title={lesson.menuTitle}
         course={AGILE_COURSE_TITLE}
       />
       <div className="pt-16">
@@ -33,7 +40,7 @@ const AgileLessonLayout = ({ lesson, children }: AgileLessonLayoutProps) => {
             <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }} className="text-center">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold mb-7">
                 <Compass className="w-4 h-4" />
-                {AGILE_COURSE_TITLE} • Introdução {lesson.number}
+                {AGILE_COURSE_TITLE} • {lessonLabel}
               </div>
               <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 text-balance">
                 {lesson.title}
@@ -65,7 +72,7 @@ const AgileLessonLayout = ({ lesson, children }: AgileLessonLayoutProps) => {
         <LessonQRCode />
         {children}
 
-        <nav aria-label="Navegação entre as aulas de introdução" className="max-w-6xl mx-auto px-6 pb-16 grid sm:grid-cols-2 gap-4" data-pdf-ignore>
+        <nav aria-label="Navegação entre as aulas de Gerenciamento Ágil" className="max-w-6xl mx-auto px-6 pb-16 grid sm:grid-cols-2 gap-4" data-pdf-ignore>
           {previous ? (
             <Link to={previous.path} className="glass-card p-5 flex items-center gap-3 hover:border-primary/50 transition-colors">
               <ArrowLeft className="w-5 h-5 text-primary shrink-0" />
@@ -83,11 +90,11 @@ const AgileLessonLayout = ({ lesson, children }: AgileLessonLayoutProps) => {
       <footer className="py-10 border-t border-border">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <p className="text-muted-foreground">Prof.ª Denise Xavier • {AGILE_COURSE_TITLE}</p>
-          <p className="text-xs text-muted-foreground mt-3">Material-base: FONSECA, Isabella. <em>Unidade VII — Agile fora da TI</em>. PUC Minas Virtual.</p>
+          <p className="text-xs text-muted-foreground mt-3">Material-base: FONSECA, Isabella. <em>{materialReference}</em>. PUC Minas Virtual.</p>
           <p className="text-xs text-muted-foreground/70 mt-2">Os cenários organizacionais e números identificados como didáticos são fictícios e foram criados para apoiar a aprendizagem.</p>
         </div>
       </footer>
-      <PdfExportButton filename={`Gerenciamento-Agil_Introducao-${lesson.number}_${lesson.slug}.pdf`} />
+      <PdfExportButton filename={`Gerenciamento-Agil_${lesson.unit ?? "introducao"}-${lesson.number || "orientacoes"}_${lesson.slug}.pdf`} />
     </main>
   );
 };
