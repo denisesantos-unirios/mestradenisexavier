@@ -13,6 +13,8 @@
 - [ ] Gerenciamento Ágil: adicionar seis aulas da Unidade 1 conforme o material anexado
 - [ ] Gerenciamento Ágil: adicionar orientações e cinco aulas da Unidade 2 sobre métodos e frameworks
 - [ ] Validar os novos submenus, conteúdos e atividades no navegador
+- [ ] Unidade 3: papéis Scrum Master, Product Owner e Development Team, artefatos, outros artefatos e eventos
+- [ ] Unidade 4: gestão com Scrum, estimativas, cálculos, priorização, indicadores, Gestão 3.0 e práticas
 
 ## Novo / em análise
 - [x] Jornada Ágil: mapa de estações + estação Cerimônias Ágeis

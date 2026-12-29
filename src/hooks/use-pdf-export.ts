@@ -140,7 +140,7 @@ export const usePdfExport = (options?: UsePdfExportOptions) => {
 
       // Large lessons can exceed canvas limits and generate blank PDFs.
       // Dynamically reduce scale to keep the rendered canvas within safe bounds.
-      const estimatedHeightPx = clone.scrollHeight || 1;
+      const estimatedHeightPx = container.scrollHeight || clone.scrollHeight || 1;
       const maxCanvasPx = 24000;
       const preferredScale = 1.5;
       const dynamicScale = Math.max(
@@ -157,6 +157,9 @@ export const usePdfExport = (options?: UsePdfExportOptions) => {
           useCORS: true,
           logging: false,
           backgroundColor: "#ffffff",
+          // html2pdf 0.14 can clone this container with CSS height 0 even when
+          // scrollHeight is populated; an explicit capture height avoids a blank PDF.
+          height: estimatedHeightPx,
           windowWidth: 1200,
           scrollY: 0,
           scrollX: 0,
@@ -167,10 +170,9 @@ export const usePdfExport = (options?: UsePdfExportOptions) => {
           orientation: "portrait" as const,
         },
         pagebreak: {
-          // "avoid-all" combined with large cards can move the whole lesson out of
-          // the rendered pages; preserve headings and let long content flow.
-          mode: ["css", "legacy"],
-          avoid: ["h1", "h2", "h3", "h4"],
+          // The automatic plugin computes breaks from the zero-height wrapper
+          // and inserts blank pages; split the continuous A4 capture instead.
+          mode: [],
         },
       };
 
