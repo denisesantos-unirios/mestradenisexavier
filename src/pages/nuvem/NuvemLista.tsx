@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 import MainNavigation from "@/components/MainNavigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,25 +20,27 @@ type Sessao = {
 
 const NuvemLista = () => {
   const navigate = useNavigate();
+  const { isProfessor, loading: authLoading } = useAuth();
   const [sessoes, setSessoes] = useState<Sessao[]>([]);
   const [titulo, setTitulo] = useState("");
   const [pergunta, setPergunta] = useState("");
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    carregar();
-  }, []);
-
-  const carregar = async () => {
+  const carregar = useCallback(async () => {
     const { data, error } = await supabase
       .from("nuvem_sessoes")
       .select("*")
       .order("created_at", { ascending: false });
     if (error) toast.error(error.message);
     else setSessoes((data as Sessao[]) || []);
-  };
+  }, []);
+
+  useEffect(() => {
+    if (!authLoading) void carregar();
+  }, [authLoading, isProfessor, carregar]);
 
   const criar = async () => {
+    if (!isProfessor) return toast.error("Acesso de professora necessário para criar nuvens.");
     if (!titulo.trim()) return toast.error("Informe o título");
     setLoading(true);
     const { data: userData } = await supabase.auth.getUser();
@@ -85,6 +88,7 @@ const NuvemLista = () => {
           </div>
         </div>
 
+        {isProfessor && (
         <Card className="p-6 mb-8">
           <h2 className="font-semibold mb-4 flex items-center gap-2">
             <Plus className="w-4 h-4" /> Nova Nuvem
@@ -106,6 +110,18 @@ const NuvemLista = () => {
             </Button>
           </div>
         </Card>
+        )}
+
+        {!authLoading && !isProfessor && (
+          <Card className="p-5 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <p className="text-sm text-muted-foreground">
+              A participação pelo QR Code continua aberta. Para criar ou gerenciar nuvens, entre com acesso de professora.
+            </p>
+            <Button asChild variant="outline" className="shrink-0">
+              <Link to="/protocolos/login" state={{ from: "/nuvem" }}>Entrar como professora</Link>
+            </Button>
+          </Card>
+        )}
 
         <div className="space-y-3">
           {sessoes.length === 0 && (
@@ -123,17 +139,21 @@ const NuvemLista = () => {
                 {s.pergunta && <p className="text-sm text-muted-foreground truncate">{s.pergunta}</p>}
               </div>
               <div className="flex items-center gap-2">
-                <Button size="sm" variant="outline" onClick={() => alternar(s)} title={s.ativa ? "Pausar" : "Ativar"}>
-                  <Power className="w-4 h-4" />
-                </Button>
+                {isProfessor && (
+                  <Button size="sm" variant="outline" onClick={() => alternar(s)} title={s.ativa ? "Pausar" : "Ativar"}>
+                    <Power className="w-4 h-4" />
+                  </Button>
+                )}
                 <Button size="sm" variant="outline" asChild>
                   <Link to={`/nuvem/${s.id}`}>
                     <ExternalLink className="w-4 h-4 mr-1" /> Abrir
                   </Link>
                 </Button>
-                <Button size="sm" variant="ghost" onClick={() => excluir(s.id)}>
-                  <Trash2 className="w-4 h-4 text-destructive" />
-                </Button>
+                {isProfessor && (
+                  <Button size="sm" variant="ghost" onClick={() => excluir(s.id)} title="Excluir nuvem">
+                    <Trash2 className="w-4 h-4 text-destructive" />
+                  </Button>
+                )}
               </div>
             </Card>
           ))}
