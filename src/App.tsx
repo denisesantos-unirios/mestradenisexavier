@@ -85,6 +85,21 @@ import AgilU2Scrum from "./pages/gerenciamento-agil/Unidade2Scrum";
 import AgilU2XP from "./pages/gerenciamento-agil/Unidade2XP";
 import AgilU2Lean from "./pages/gerenciamento-agil/Unidade2Lean";
 import AgilU2Kanban from "./pages/gerenciamento-agil/Unidade2Kanban";
+import AgilU3ScrumMaster from "./pages/gerenciamento-agil/Unidade3ScrumMaster";
+import AgilU3ProductOwner from "./pages/gerenciamento-agil/Unidade3ProductOwner";
+import AgilU3DevelopmentTeam from "./pages/gerenciamento-agil/Unidade3DevelopmentTeam";
+import AgilU3Artefatos from "./pages/gerenciamento-agil/Unidade3Artefatos";
+import AgilU3OutrosArtefatos from "./pages/gerenciamento-agil/Unidade3OutrosArtefatos";
+import AgilU3Eventos from "./pages/gerenciamento-agil/Unidade3Eventos";
+import AgilU4Gerenciamento from "./pages/gerenciamento-agil/Unidade4Gerenciamento";
+import AgilU4Estimativa from "./pages/gerenciamento-agil/Unidade4Estimativa";
+import AgilU4Calculos from "./pages/gerenciamento-agil/Unidade4Calculos";
+import AgilU4Priorizacao from "./pages/gerenciamento-agil/Unidade4Priorizacao";
+import AgilU4Indicadores from "./pages/gerenciamento-agil/Unidade4Indicadores";
+import AgilU4Gestao3Parte1 from "./pages/gerenciamento-agil/Unidade4Gestao3Parte1";
+import AgilU4Gestao3Parte2 from "./pages/gerenciamento-agil/Unidade4Gestao3Parte2";
+import AgilU4FerramentasParte1 from "./pages/gerenciamento-agil/Unidade4FerramentasParte1";
+import AgilU4FerramentasParte2 from "./pages/gerenciamento-agil/Unidade4FerramentasParte2";
 // Protocolos
 import FrameworkDECIDE from "./pages/protocolos/FrameworkDECIDE";
 import ProtocolosEquipes from "./pages/protocolos/Equipes";
@@ -237,6 +252,21 @@ const App = () => (
           <Route path="/gerenciamento-agil/unidade-2/xp" element={<AgilU2XP />} />
           <Route path="/gerenciamento-agil/unidade-2/lean" element={<AgilU2Lean />} />
           <Route path="/gerenciamento-agil/unidade-2/kanban" element={<AgilU2Kanban />} />
+          <Route path="/gerenciamento-agil/unidade-3/scrum-master" element={<AgilU3ScrumMaster />} />
+          <Route path="/gerenciamento-agil/unidade-3/product-owner" element={<AgilU3ProductOwner />} />
+          <Route path="/gerenciamento-agil/unidade-3/development-team" element={<AgilU3DevelopmentTeam />} />
+          <Route path="/gerenciamento-agil/unidade-3/artefatos" element={<AgilU3Artefatos />} />
+          <Route path="/gerenciamento-agil/unidade-3/outros-artefatos" element={<AgilU3OutrosArtefatos />} />
+          <Route path="/gerenciamento-agil/unidade-3/eventos" element={<AgilU3Eventos />} />
+          <Route path="/gerenciamento-agil/unidade-4/gerenciamento-agil-scrum" element={<AgilU4Gerenciamento />} />
+          <Route path="/gerenciamento-agil/unidade-4/estimativa-agil" element={<AgilU4Estimativa />} />
+          <Route path="/gerenciamento-agil/unidade-4/calculos-planejamento-agil" element={<AgilU4Calculos />} />
+          <Route path="/gerenciamento-agil/unidade-4/priorizacao-product-backlog" element={<AgilU4Priorizacao />} />
+          <Route path="/gerenciamento-agil/unidade-4/indicadores-checklist" element={<AgilU4Indicadores />} />
+          <Route path="/gerenciamento-agil/unidade-4/gestao-3-parte-1" element={<AgilU4Gestao3Parte1 />} />
+          <Route path="/gerenciamento-agil/unidade-4/gestao-3-parte-2" element={<AgilU4Gestao3Parte2 />} />
+          <Route path="/gerenciamento-agil/unidade-4/ferramentas-gestao-3-parte-1" element={<AgilU4FerramentasParte1 />} />
+          <Route path="/gerenciamento-agil/unidade-4/ferramentas-gestao-3-parte-2" element={<AgilU4FerramentasParte2 />} />
           {/* Modelagem */}
           <Route path="/modelagem" element={<ModelagemIndex />} />
           <Route path="/modelagem/:slug" element={<ModelagemCaseStudy />} />

@@ -13,17 +13,26 @@ interface AgileLessonLayoutProps {
 }
 
 const AgileLessonLayout = ({ lesson, children }: AgileLessonLayoutProps) => {
-  const lessonIndex = AGILE_LESSONS.findIndex((item) => item.slug === lesson.slug);
+  const lessonIndex = AGILE_LESSONS.findIndex((item) => item.path === lesson.path);
   const previous = AGILE_LESSONS[lessonIndex - 1];
   const next = AGILE_LESSONS[lessonIndex + 1];
   const firstContentSection = lesson.sections[1]?.id ?? "pratica";
-  const unitName = lesson.unit === "unidade-1" ? "Unidade 1" : lesson.unit === "unidade-2" ? "Unidade 2" : "Introdução";
+  const unitNames = { "unidade-1": "Unidade 1", "unidade-2": "Unidade 2", "unidade-3": "Unidade 3", "unidade-4": "Unidade 4" } as const;
+  const unitName = lesson.unit ? unitNames[lesson.unit] : "Introdução";
   const lessonLabel = lesson.number > 0 ? `${unitName} ${lesson.number}` : `${unitName} • Orientações de Estudo`;
   const materialReference = lesson.unit === "unidade-1"
-    ? "Unidade I — Introdução ao gerenciamento de projetos ágeis"
+    ? "FONSECA, Isabella. Unidade I — Introdução ao gerenciamento de projetos ágeis. PUC Minas Virtual"
     : lesson.unit === "unidade-2"
-      ? "Métodos e frameworks ágeis — síntese com referências do Scrum Guide, Manifesto Ágil, XP, Lean e Kanban"
-      : "Unidade VII — Agile fora da TI";
+      ? "FONSECA, Isabella. Métodos e frameworks ágeis — síntese com referências do Scrum Guide, Manifesto Ágil, XP, Lean e Kanban. PUC Minas Virtual"
+      : lesson.unit === "unidade-3"
+        ? "FONSECA, Isabella. Unidade III — Framework Scrum. PUC Minas Virtual"
+        : lesson.unit === "unidade-4" && lesson.number <= 5
+          ? "FONSECA, Isabella; ALVES, Fernanda; ALVES, Márcia. Ideal Day e Priorização — Métodos Ágeis no Planejamento; FONSECA, Isabella. Unidade III — Framework Scrum. PUC Minas Virtual"
+          : lesson.unit === "unidade-4" && lesson.number >= 8
+            ? "FONSECA, Isabella. Unidade V — As Pessoas e a Organização Ágil — Gestão 3.0. PUC Minas Virtual; APPELO, Jurgen. Management 3.0 Workout"
+            : lesson.unit === "unidade-4"
+              ? "FONSECA, Isabella. Unidade V — As Pessoas e a Organização Ágil — Gestão 3.0. PUC Minas Virtual"
+              : "FONSECA, Isabella. Unidade VII — Agile fora da TI. PUC Minas Virtual";
 
   return (
     <main className="min-h-screen relative" style={{ background: "var(--gradient-hero)" }}>
@@ -90,7 +99,7 @@ const AgileLessonLayout = ({ lesson, children }: AgileLessonLayoutProps) => {
       <footer className="py-10 border-t border-border">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <p className="text-muted-foreground">Prof.ª Denise Xavier • {AGILE_COURSE_TITLE}</p>
-          <p className="text-xs text-muted-foreground mt-3">Material-base: FONSECA, Isabella. <em>{materialReference}</em>. PUC Minas Virtual.</p>
+          <p className="text-xs text-muted-foreground mt-3">Material-base: <em>{materialReference}</em>.</p>
           <p className="text-xs text-muted-foreground/70 mt-2">Os cenários organizacionais e números identificados como didáticos são fictícios e foram criados para apoiar a aprendizagem.</p>
         </div>
       </footer>
